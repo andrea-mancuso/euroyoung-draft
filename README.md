@@ -15,6 +15,7 @@ to change is a YAML file in `src/data/`, editable directly on GitHub.
 | Positions, schools and courses | `src/data/opportunities.yaml` |
 | Board | `src/data/board.yaml` |
 | Email, social links, join form, key numbers | `src/data/site.yaml` |
+| Members and countries on the home page (refreshed every night) | `src/data/member-stats.json` |
 | Countries of the EURO member societies (map and About page) | `src/data/countries.yaml` |
 | Images and PDFs | `public/assets/` (served at `/assets/...`) |
 | Look and feel | `src/styles/global.css`, `src/styles/euroyoung.css` |
@@ -32,6 +33,32 @@ to change is a YAML file in `src/data/`, editable directly on GitHub.
 
 Add an entry at the top of `src/data/news.yaml` or under `open:` in `src/data/opportunities.yaml`.
 Expired opportunities go under `past:`.
+
+## Member numbers
+
+The "Members" and "Countries" figures on the home page come from `src/data/member-stats.json`.
+Every night the publishing workflow refreshes that file from a small Google Apps Script web app,
+`scripts/member-stats.gs`, which publishes only two numbers (no names, no emails): the members
+of the Google Group and the different countries in the "Affiliation(s)" answers of the
+membership form. Visitors of the site never contact Google.
+
+One-time setup, by someone who owns the membership form and manages the Google Group:
+
+1. Open the spreadsheet with the answers of the membership form, then **Extensions → Apps Script**.
+   Paste the content of `scripts/member-stats.gs` and set `RESPONSES_SHEET_ID` (the long code in
+   the address of the spreadsheet).
+2. Run `computeStats` once from the editor, authorise it, and check the numbers in the log.
+   Google lists only group members who have a Google account: if the members number is too low,
+   set `MEMBERS_SOURCE = 'form'` to count the registrations in the form instead.
+3. **Deploy → New deployment → Web app**, "Execute as: Me", "Who has access: Anyone". Copy the
+   web app address.
+4. On GitHub: **Settings → Secrets and variables → Actions → Variables → New repository
+   variable**, name `MEMBER_STATS_URL`, value the web app address.
+5. **Actions → Deploy to GitHub Pages → Run workflow** to update the site now (otherwise it
+   happens at the next nightly run).
+
+Without the variable, or if Google does not answer, the site keeps the numbers in
+`src/data/member-stats.json`, which can also be edited by hand.
 
 ## Run it on your computer
 

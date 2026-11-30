@@ -1,10 +1,14 @@
-# Builds the site with Astro and publishes it on GitHub Pages at every push to master.
+# Builds the site with Astro and publishes it on GitHub Pages at every push to master,
+# and once a day to refresh the member numbers.
 # One-time setup in the repository: Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [master]
+  # Every day at 04:17 UTC, to refresh the member numbers on the home page.
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +31,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Address of the member-numbers web app (Settings → Secrets and variables → Actions → Variables).
+          MEMBER_STATS_URL: ${{ vars.MEMBER_STATS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

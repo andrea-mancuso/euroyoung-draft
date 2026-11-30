@@ -6,7 +6,7 @@
   "description": "Website of EUROYoung, the EURO Forum for early-stage researchers in Operational Research",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/preview-limits.mjs",
+    "build": "node scripts/fetch-member-stats.mjs && astro build && node scripts/preview-limits.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

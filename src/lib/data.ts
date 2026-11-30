@@ -10,6 +10,7 @@ import boardSrc from '../data/board.yaml?raw';
 import newsSrc from '../data/news.yaml?raw';
 import opportunitiesSrc from '../data/opportunities.yaml?raw';
 import countriesSrc from '../data/countries.yaml?raw';
+import memberStats from '../data/member-stats.json';
 
 export interface Person {
   name: string;
@@ -182,8 +183,17 @@ export function galleryPhotos(folder?: string): string[] {
 const ordinals = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
 export const ordinal = (n: number) => ordinals[n] || `${n}th`;
 
-/** Key numbers: "auto:events" counts the workshops and schools held so far. */
+/**
+ * Key numbers. "auto:members" and "auto:countries" come from src/data/member-stats.json
+ * (refreshed by scripts/fetch-member-stats.mjs), "auto:events" counts the workshops held so far.
+ */
+const autoValues: Record<string, number> = {
+  'auto:members': memberStats.members,
+  'auto:countries': memberStats.countries,
+  'auto:events': pastWorkshops.length,
+};
+export const memberStatsUpdated = memberStats.updated;
 export const stats = site.stats.map((s) => ({
   ...s,
-  value: s.value === 'auto:events' ? pastWorkshops.length : Number(s.value),
+  value: typeof s.value === 'string' && s.value in autoValues ? autoValues[s.value] : Number(s.value),
 }));

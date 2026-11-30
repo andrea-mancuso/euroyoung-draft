@@ -15,12 +15,14 @@ links:
   x: https://x.com/EUROYoungForum
   bluesky: https://bsky.app/profile/euroyoung.bsky.social
   github: https://github.com/EUROYoung
-# Key numbers on the home page. "auto" values are computed from the data files.
+# Key numbers on the home page.
+# "auto:members" and "auto:countries" come from src/data/member-stats.json, refreshed every day
+# from the Google Group and the membership form (see the README, "Member numbers");
+# "auto:events" counts the workshops and schools held so far.
 stats:
-  - value: 243
+  - value: auto:members
     label: Members
-  - value: 15
-    suffix: '+'
+  - value: auto:countries
     label: Countries
   - value: auto:events
     label: Workshops & schools
